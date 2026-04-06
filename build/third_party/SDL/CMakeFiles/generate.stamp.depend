@@ -1,0 +1,54 @@
+# CMake generation dependency list for this directory.
+C:/Program Files/CMake/share/cmake-4.2/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in
+C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDependentOption.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CMakePackageConfigHelpers.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeParseArguments.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CMakePushCheckState.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckCCompilerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckCSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckCSourceRuns.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckCXXCompilerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckCXXSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckIncludeFile.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckIncludeFiles.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckLanguage.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckLibraryExists.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckLinkerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckStructHasMember.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/CheckSymbolExists.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/FindGit.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/FindPackageMessage.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/FindPkgConfig.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/GNUInstallDirs.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/Internal/CheckCompilerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/Internal/CheckFlagCommonConfig.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/Internal/CheckLinkerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/Internal/CheckSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/Internal/CheckSourceRuns.cmake
+C:/Program Files/CMake/share/cmake-4.2/Modules/WriteBasicConfigVersionFile.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/build/CMakeFiles/cmake.verify_globs
+C:/Users/aamee/OneDrive/Documents/PBR-Project/build/third_party/SDL/CMakeFiles/SDL_build_config.h.intermediate
+C:/Users/aamee/OneDrive/Documents/PBR-Project/build/third_party/SDL/CMakeFiles/git-data/grabRef.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/.git/HEAD
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/.git/refs/heads/main
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/CMakeLists.txt
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/3rdparty.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/FindLibUSB.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/GetGitRevisionDescription.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/GetGitRevisionDescription.cmake.in
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/PreseedEmscriptenCache.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/PreseedMSVCCache.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/PreseedNokiaNGageCache.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/SDL3Config.cmake.in
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/macros.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/sdlchecks.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/sdlcommands.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/sdlcompilers.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/sdlcpu.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/sdlmanpages.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/cmake/sdlplatform.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/include/build_config/SDL_build_config.h.cmake
+C:/Users/aamee/OneDrive/Documents/PBR-Project/third_party/SDL/include/build_config/SDL_revision.h.cmake

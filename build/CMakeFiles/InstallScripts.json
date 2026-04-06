@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/aamee/OneDrive/Documents/PBR-Project/build/cmake_install.cmake",
+		"C:/Users/aamee/OneDrive/Documents/PBR-Project/build/third_party/SDL/cmake_install.cmake",
+		"C:/Users/aamee/OneDrive/Documents/PBR-Project/build/third_party/glm/cmake_install.cmake",
+		"C:/Users/aamee/OneDrive/Documents/PBR-Project/build/third_party/glm/glm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
