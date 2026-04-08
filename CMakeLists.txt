@@ -6,21 +6,134 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(RT_USE_SYSTEM_IMGUI "Use installed imgui package" OFF)
+option(RT_AUTO_FETCH_DEPS "Auto-download dependencies when missing" ON)
 
-if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/SDL/CMakeLists.txt")
-    set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
-    set(SDL_TESTS OFF CACHE BOOL "" FORCE)
-    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-    set(SDL_STATIC ON CACHE BOOL "" FORCE)
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/third_party/SDL" EXCLUDE_FROM_ALL)
-else()
-    find_package(SDL3 REQUIRED)
+set(RT_VENDOR_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
+
+if (RT_AUTO_FETCH_DEPS)
+    include(FetchContent)
 endif()
 
-if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/glm/CMakeLists.txt")
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/third_party/glm" EXCLUDE_FROM_ALL)
+# ---------------- SDL3 ----------------
+find_package(SDL3 QUIET)
+if (NOT TARGET SDL3::SDL3)
+    if (EXISTS "${RT_VENDOR_DIR}/SDL/CMakeLists.txt")
+        set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+        set(SDL_TESTS OFF CACHE BOOL "" FORCE)
+        set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+        set(SDL_STATIC ON CACHE BOOL "" FORCE)
+        add_subdirectory("${RT_VENDOR_DIR}/SDL" EXCLUDE_FROM_ALL)
+    elseif (RT_AUTO_FETCH_DEPS)
+        FetchContent_Declare(
+            sdl3
+            GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+            GIT_TAG release-3.2.16
+            GIT_SHALLOW TRUE
+        )
+        set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+        set(SDL_TESTS OFF CACHE BOOL "" FORCE)
+        set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+        set(SDL_STATIC ON CACHE BOOL "" FORCE)
+        FetchContent_MakeAvailable(sdl3)
+    else()
+        message(FATAL_ERROR "SDL3 not found. Install it, vendor it in third_party/SDL, or set RT_AUTO_FETCH_DEPS=ON.")
+    endif()
+endif()
+
+if (NOT TARGET SDL3::SDL3)
+    if (TARGET SDL3::SDL3-static)
+        add_library(SDL3::SDL3 ALIAS SDL3::SDL3-static)
+    else()
+        message(FATAL_ERROR "SDL3 target not available after dependency resolution.")
+    endif()
+endif()
+
+# ---------------- glm ----------------
+find_package(glm CONFIG QUIET)
+if (NOT TARGET glm::glm)
+    if (EXISTS "${RT_VENDOR_DIR}/glm/CMakeLists.txt")
+        add_subdirectory("${RT_VENDOR_DIR}/glm" EXCLUDE_FROM_ALL)
+    elseif (RT_AUTO_FETCH_DEPS)
+        FetchContent_Declare(
+            glm
+            GIT_REPOSITORY https://github.com/g-truc/glm.git
+            GIT_TAG 1.0.1
+            GIT_SHALLOW TRUE
+        )
+        FetchContent_MakeAvailable(glm)
+    else()
+        message(FATAL_ERROR "glm not found. Install it, vendor it in third_party/glm, or set RT_AUTO_FETCH_DEPS=ON.")
+    endif()
+endif()
+
+# ---------------- tinygltf / stb / mikktspace / imgui source roots ----------------
+set(RT_TINYGLTF_DIR "${RT_VENDOR_DIR}/tinygltf")
+if (NOT EXISTS "${RT_TINYGLTF_DIR}/tiny_gltf.h")
+    if (RT_AUTO_FETCH_DEPS)
+        FetchContent_Declare(
+            tinygltf
+            GIT_REPOSITORY https://github.com/syoyo/tinygltf.git
+            GIT_TAG v2.9.5
+            GIT_SHALLOW TRUE
+        )
+        FetchContent_MakeAvailable(tinygltf)
+        set(RT_TINYGLTF_DIR "${tinygltf_SOURCE_DIR}")
+    else()
+        message(FATAL_ERROR "tinygltf not found. Vendor it in third_party/tinygltf or set RT_AUTO_FETCH_DEPS=ON.")
+    endif()
+endif()
+
+set(RT_STB_DIR "${RT_VENDOR_DIR}/stb")
+if (NOT EXISTS "${RT_STB_DIR}/stb_image.h")
+    if (RT_AUTO_FETCH_DEPS)
+        FetchContent_Declare(
+            stb
+            GIT_REPOSITORY https://github.com/nothings/stb.git
+            GIT_TAG master
+            GIT_SHALLOW TRUE
+        )
+        FetchContent_MakeAvailable(stb)
+        set(RT_STB_DIR "${stb_SOURCE_DIR}")
+    else()
+        message(FATAL_ERROR "stb not found. Vendor it in third_party/stb or set RT_AUTO_FETCH_DEPS=ON.")
+    endif()
+endif()
+
+set(RT_MIKKTSPACE_DIR "${RT_VENDOR_DIR}/mikktspace")
+if (NOT EXISTS "${RT_MIKKTSPACE_DIR}/mikktspace.c")
+    if (RT_AUTO_FETCH_DEPS)
+        FetchContent_Declare(
+            mikktspace
+            GIT_REPOSITORY https://github.com/mmikk/MikkTSpace.git
+            GIT_TAG master
+            GIT_SHALLOW TRUE
+        )
+        FetchContent_MakeAvailable(mikktspace)
+        set(RT_MIKKTSPACE_DIR "${mikktspace_SOURCE_DIR}")
+    else()
+        message(FATAL_ERROR "MikkTSpace not found. Vendor it in third_party/mikktspace or set RT_AUTO_FETCH_DEPS=ON.")
+    endif()
+endif()
+set(RT_MIKKTSPACE_C "${RT_MIKKTSPACE_DIR}/mikktspace.c")
+
+if (RT_USE_SYSTEM_IMGUI)
+    find_package(imgui CONFIG REQUIRED)
 else()
-    find_package(glm CONFIG REQUIRED)
+    set(RT_IMGUI_DIR "${RT_VENDOR_DIR}/imgui")
+    if (NOT EXISTS "${RT_IMGUI_DIR}/imgui.cpp")
+        if (RT_AUTO_FETCH_DEPS)
+            FetchContent_Declare(
+                imgui
+                GIT_REPOSITORY https://github.com/ocornut/imgui.git
+                GIT_TAG v1.91.8
+                GIT_SHALLOW TRUE
+            )
+            FetchContent_MakeAvailable(imgui)
+            set(RT_IMGUI_DIR "${imgui_SOURCE_DIR}")
+        else()
+            message(FATAL_ERROR "ImGui not found. Vendor it in third_party/imgui or set RT_AUTO_FETCH_DEPS=ON.")
+        endif()
+    endif()
 endif()
 
 set(SOURCES
@@ -35,7 +148,7 @@ set(SOURCES
     src/platform/Window.cpp
     src/platform/Input.cpp
     src/ui/ImGuiLayer.cpp
-    third_party/mikktspace/mikktspace.c
+    ${RT_MIKKTSPACE_C}
 )
 
 add_executable(raytracer ${SOURCES})
@@ -46,31 +159,28 @@ target_compile_definitions(raytracer PRIVATE
 )
 
 target_include_directories(raytracer PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/stb
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/tinygltf
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/mikktspace
+    src
+    ${RT_STB_DIR}
+    ${RT_TINYGLTF_DIR}
+    ${RT_MIKKTSPACE_DIR}
 )
 
 target_link_libraries(raytracer PRIVATE SDL3::SDL3 glm::glm)
 
 if (RT_USE_SYSTEM_IMGUI)
-    find_package(imgui CONFIG REQUIRED)
     target_link_libraries(raytracer PRIVATE imgui::imgui)
 else()
-    set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/imgui")
     target_sources(raytracer PRIVATE
-        ${IMGUI_DIR}/imgui.cpp
-        ${IMGUI_DIR}/imgui_draw.cpp
-        ${IMGUI_DIR}/imgui_tables.cpp
-        ${IMGUI_DIR}/imgui_widgets.cpp
-        ${IMGUI_DIR}/backends/imgui_impl_sdl3.cpp
-        ${IMGUI_DIR}/backends/imgui_impl_sdlrenderer3.cpp
+        ${RT_IMGUI_DIR}/imgui.cpp
+        ${RT_IMGUI_DIR}/imgui_draw.cpp
+        ${RT_IMGUI_DIR}/imgui_tables.cpp
+        ${RT_IMGUI_DIR}/imgui_widgets.cpp
+        ${RT_IMGUI_DIR}/backends/imgui_impl_sdl3.cpp
+        ${RT_IMGUI_DIR}/backends/imgui_impl_sdlrenderer3.cpp
     )
     target_include_directories(raytracer PRIVATE
-        ${IMGUI_DIR}
-        ${IMGUI_DIR}/backends
+        ${RT_IMGUI_DIR}
+        ${RT_IMGUI_DIR}/backends
     )
 endif()
 
